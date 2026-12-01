@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="يومي المسلم: مسبحة تحفظ عدّك، وأذكار الصباح والمساء، ومواعيد الصلاة، ويشتغل بدون نت.">
+<meta name="theme-color" content="#1f6f50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="يومي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/styles.css">
+<title>يومي المسلم</title>
+</head>
+<body>
+<header class="top">
+  <h1>يومي المسلم</h1>
+  <button id="installBtn" class="ghost" type="button" hidden>ثبّت التطبيق</button>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" role="tab" aria-selected="true" data-tab="tasbeeh" type="button">المسبحة</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="azkar" type="button">الأذكار</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="prayer" type="button">المواقيت</button>
+</nav>
+
+<main>
+  <section id="tab-tasbeeh" class="panel active" role="tabpanel">
+    <label class="field">الذكر
+      <select id="dhikrSelect"></select>
+    </label>
+    <div class="dhikr-name" id="dhikrName"></div>
+    <div class="counter">
+      <div class="count" id="count" aria-live="polite">0</div>
+      <div class="target" id="targetText"></div>
+      <div class="progress"><div id="progressBar"></div></div>
+    </div>
+    <button id="tapBtn" class="tap" type="button">اضغط للعدّ</button>
+    <div class="row">
+      <button id="undoBtn" class="ghost" type="button">تراجع</button>
+      <button id="resetBtn" class="ghost" type="button">تصفير العدّاد</button>
+    </div>
+    <div class="field-row">
+      <label class="field">الهدف
+        <select id="targetSelect">
+          <option value="0">بدون هدف</option>
+          <option value="33">33</option>
+          <option value="99">99</option>
+          <option value="100">100</option>
+          <option value="custom">هدف آخر</option>
+        </select>
+      </label>
+      <label class="field" id="customTargetWrap" hidden>العدد
+        <input id="customTarget" type="number" min="1" max="100000" inputmode="numeric">
+      </label>
+    </div>
+    <label class="field" id="freeNameWrap" hidden>اسم الذكر الحر
+      <input id="freeName" type="text" maxlength="60">
+    </label>
+    <div class="totals">
+      <div><span>اليوم</span><strong id="todayTotal">0</strong></div>
+      <div><span>الإجمالي لهذا الذكر</span><strong id="allTotal">0</strong></div>
+    </div>
+    <p class="hint">العدّ بيتحفظ على جهازك تلقائياً. ممكن تستخدم مفتاح المسافة على الكمبيوتر للعدّ.</p>
+  </section>
+
+  <section id="tab-azkar" class="panel" role="tabpanel">
+    <div class="segment" role="group">
+      <button class="seg active" data-list="morning" type="button">أذكار الصباح</button>
+      <button class="seg" data-list="evening" type="button">أذكار المساء</button>
+    </div>
+    <div class="list-head">
+      <span id="azkarProgress"></span>
+      <button id="azkarReset" class="ghost small" type="button">إعادة البدء</button>
+    </div>
+    <div id="azkarList"></div>
+    <p class="hint">النصوص من الأذكار المأثورة المشهورة. لو حابب تتأكد من أي نص، راجعه في كتاب حصن المسلم. العدّ بيتصفّر كل يوم.</p>
+  </section>
+
+  <section id="tab-prayer" class="panel" role="tabpanel">
+    <label class="field">المكان
+      <select id="citySelect"></select>
+    </label>
+    <button id="geoBtn" class="ghost" type="button">استخدم موقعي الحالي</button>
+    <div class="place" id="placeText"></div>
+    <div class="next-card">
+      <div class="next-label" id="nextLabel">الصلاة الجاية</div>
+      <div class="next-name" id="nextName">--</div>
+      <div class="next-countdown" id="nextCountdown"></div>
+    </div>
+    <ul class="times" id="timesList"></ul>
+    <div class="notify">
+      <label class="switch"><input id="notifyToggle" type="checkbox"> <span>نبّهني بمواعيد الصلاة وأذكار الصباح والمساء</span></label>
+      <p class="hint" id="notifyStatus"></p>
+    </div>
+    <p class="hint">المواعيد بتتحسب على جهازك بطريقة الهيئة المصرية العامة للمساحة (الفجر ١٩.٥° والعشاء ١٧.٥°)، والعصر على مذهب الجمهور. ممكن يفرق دقيقة أو اتنين عن المساجد.</p>
+    <p class="hint">التنبيهات بتشتغل والتطبيق مفتوح أو في الخلفية، ومش هتوصل لو التطبيق اتقفل تماماً.</p>
+  </section>
+</main>
+
+<footer>
+  <p>يومي المسلم · شغّال بدون نت بعد أول فتحة</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/prayer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
