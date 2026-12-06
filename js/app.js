@@ -11,6 +11,8 @@
 
   function $(id) { return document.getElementById(id); }
 
+  function askConfirm(msg){return new Promise(function(res){var o=document.createElement('div');o.className='muse-confirm-overlay';o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:99999;padding:16px;box-sizing:border-box';var b=document.createElement('div');b.setAttribute('role','alertdialog');b.style.cssText='background:#fff;color:#111827;border-radius:16px;padding:20px;max-width:340px;width:100%;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.35);box-sizing:border-box';var p=document.createElement('p');p.textContent=msg;p.style.cssText='margin:0 0 16px;font-size:16px;line-height:1.6';var row=document.createElement('div');row.style.cssText='display:flex;gap:10px;justify-content:center;flex-wrap:wrap';var y=document.createElement('button');y.textContent='تأكيد';y.style.cssText='min-height:44px;min-width:110px;border:0;border-radius:10px;background:#16a34a;color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:10px 18px';var n=document.createElement('button');n.textContent='إلغاء';n.style.cssText='min-height:44px;min-width:110px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#111827;font:inherit;font-weight:700;cursor:pointer;padding:10px 18px';function done(v){o.remove();res(v);}y.onclick=function(){done(true);};n.onclick=function(){done(false);};o.onclick=function(e){if(e.target===o)done(false);};row.appendChild(y);row.appendChild(n);b.appendChild(p);b.appendChild(row);o.appendChild(b);document.body.appendChild(o);y.focus();});}
+
   function load(key, fallback) {
     try {
       var v = JSON.parse(localStorage.getItem(key));
@@ -197,8 +199,8 @@
 
     $('tapBtn').addEventListener('click', function () { changeCount(1); });
     $('undoBtn').addEventListener('click', function () { changeCount(-1); });
-    $('resetBtn').addEventListener('click', function () {
-      if (!confirm('نصفّر العدّاد الحالي؟ الإجمالي هيفضل زي ما هو.')) return;
+    $('resetBtn').addEventListener('click', async function () {
+      if (!await askConfirm('نصفّر العدّاد الحالي؟ الإجمالي هيفضل زي ما هو.')) return;
       itemFor(T.sel).n = 0;
       saveTasbeeh();
       renderTasbeeh();
@@ -270,8 +272,8 @@
         renderAzkar();
       });
     });
-    $('azkarReset').addEventListener('click', function () {
-      if (!confirm('نبدأ أذكار القايمة دي من الأول؟')) return;
+    $('azkarReset').addEventListener('click', async function () {
+      if (!await askConfirm('نبدأ أذكار القايمة دي من الأول؟')) return;
       getAz()[azkarList] = {};
       save(KEYS.azkar, getAz());
       renderAzkar();

@@ -62,7 +62,7 @@ button { font: inherit; cursor: pointer; }
 .progress { height: 8px; background: var(--line); border-radius: 8px; overflow: hidden; margin: 10px auto 0; max-width: 300px; }
 .progress div { height: 100%; width: 0; background: var(--gold); transition: width 0.2s; }
 .tap {
-  display: block; width: 220px; height: 220px; margin: 0 auto; border-radius: 50%;
+  display: block; width: min(220px, 100%); aspect-ratio: 1; height: auto; margin: 0 auto; border-radius: 50%;
   border: 0; background: radial-gradient(circle at 30% 30%, #2e8f69, var(--green-dark));
   color: #fff; font-size: 1.3rem; font-weight: 700; box-shadow: 0 8px 22px rgba(20,77,55,.3);
   user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
