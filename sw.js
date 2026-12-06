@@ -33,8 +33,18 @@ self.addEventListener('fetch', (event) => {
         const network = fetch(req).then((res) => {
           if (res && res.ok) cache.put(req, res.clone());
           return res;
-        }).catch(() => cached);
-        return cached || network;
+        }).catch(() => {
+          if (cached) return cached;
+          // Offline navigation fallback: serve the app shell.
+          if (req.mode === 'navigate') return cache.match('./index.html');
+          return cached;
+        });
+        if (cached) return cached;
+        return network.then((res) => {
+          if (res) return res;
+          if (req.mode === 'navigate') return cache.match('./index.html');
+          return res;
+        });
       })
     )
   );
