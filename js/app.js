@@ -337,6 +337,9 @@
     var shown = new Date(Date.UTC(info.date.y, info.date.m - 1, info.date.d, 12));
     var dateText = shown.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
     $('placeText').textContent = place.name + ' · ' + dateText;
+    try {
+      $('hijriText').textContent = '📅 ' + shown.toLocaleDateString('ar-EG-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    } catch (e) { $('hijriText').textContent = ''; }
 
     var nextKey = null, nextMin = null;
     for (var i = 0; i < PRAYER_KEYS.length; i++) {

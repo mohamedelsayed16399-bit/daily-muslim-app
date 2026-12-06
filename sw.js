@@ -1,4 +1,4 @@
-const CACHE = 'daily-muslim-v1';
+const CACHE = 'daily-muslim-v2';
 const FILES = [
   './',
   './index.html',
