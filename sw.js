@@ -1,4 +1,7 @@
-const CACHE = 'daily-muslim-v4';
+const CACHE = 'daily-muslim-app-v5';
+const PREFIX = 'daily-muslim-app-';
+const LEGACY = ['daily-muslim-v4'];
+function isOwnCache(k) { return (k.startsWith(PREFIX) || LEGACY.indexOf(k) !== -1) && k !== CACHE; }
 const FILES = [
   './',
   './index.html',
@@ -19,7 +22,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    caches.keys().then((keys) => Promise.all(keys.filter(isOwnCache).map((k) => caches.delete(k))))
   );
   self.clients.claim();
 });
